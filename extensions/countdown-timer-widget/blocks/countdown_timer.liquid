@@ -1,0 +1,50 @@
+{% if block.settings.enabled %}
+  <div 
+    class="countdown-timer-container" 
+    data-shop-domain="{{ shop.domain }}"
+    data-block-id="{{ block.id }}"
+    style="display: none;"
+  >
+    <div class="countdown-timer-content">
+      <div class="countdown-description"></div>
+      <div class="countdown-clock">
+        <div class="time-block">
+          <span class="time-value" data-days>00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-block">
+          <span class="time-value" data-hours>00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-block">
+          <span class="time-value" data-minutes>00</span>
+          <span class="time-label">Mins</span>
+        </div>
+        <div class="time-block">
+          <span class="time-value" data-seconds>00</span>
+          <span class="time-label">Secs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ 'countdown.js' | asset_url }}" defer></script>
+  {{ 'countdown.css' | asset_url | stylesheet_tag }}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "target": "section",
+  "stylesheet": "countdown.css",
+  "javascript": "countdown.js",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable Countdown Timer",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
